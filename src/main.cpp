@@ -5,6 +5,8 @@
 int main() {
     InitializeRaylib();
 
+    Grid grid;
+
     while (!WindowShouldClose()) {
         // HANDLE EVENTS
 
@@ -14,7 +16,8 @@ int main() {
 
         BeginDrawing();
 
-        ClearBackground(BLACK);
+        ClearBackground(window::backgroundColor);
+        grid.Draw();
 
         EndDrawing();
     }

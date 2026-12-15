@@ -7,6 +7,8 @@
 namespace window {
 constexpr int width = 750;
 constexpr int height = 750;
+
+constexpr Color backgroundColor = DARKGRAY;
 }  // namespace window
 
 inline void InitializeRaylib() {
