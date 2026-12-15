@@ -1,25 +1,24 @@
-#include "raylib.h"
-#include "resource_dir.h"
-#include "window.hpp"
 #include "grid.hpp"
+#include "raylib.h"
+#include "window.hpp"
 
-int main () {
+int main() {
     InitializeRaylib();
 
-	while (!WindowShouldClose()) {
+    while (!WindowShouldClose()) {
         // HANDLE EVENTS
 
         // UPDATE STATE
 
         // DRAW
 
-		BeginDrawing();
+        BeginDrawing();
 
-		ClearBackground(BLACK);
+        ClearBackground(BLACK);
 
-		EndDrawing();
-	}
-	CloseWindow();
+        EndDrawing();
+    }
+    CloseWindow();
 
     return 0;
 }

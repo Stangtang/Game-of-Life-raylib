@@ -1,15 +1,18 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
+#include "raylib.h"
+#include "resource_dir.h"
+
 namespace window {
-    constexpr int width = 750;
-    constexpr int height = 750;
-}
+constexpr int width = 750;
+constexpr int height = 750;
+}  // namespace window
 
 void InitializeRaylib() {
-	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
-	InitWindow(window::width, window::height, "Game of Life");
-	SearchAndSetResourceDir("resources");
+    SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
+    InitWindow(window::width, window::height, "Game of Life");
+    SearchAndSetResourceDir("resources");
 }
 
 #endif
