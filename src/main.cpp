@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "resource_dir.h"
 #include "window.hpp"
+#include "grid.hpp"
 
 int main () {
     InitializeRaylib();
