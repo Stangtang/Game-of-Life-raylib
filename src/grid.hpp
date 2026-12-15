@@ -7,6 +7,7 @@
 
 namespace cell {
 constexpr int size = 25;
+static_assert(window::width % size == 0 && window::height % size == 0);
 
 enum class Status : bool {
     dead = false,
