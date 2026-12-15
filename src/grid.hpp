@@ -38,11 +38,7 @@ class Grid {
     }
 
     void SetStatus(int row, int column, cell::Status status) {
-        if (rows < 0 || row >= rows || column < 0 || column >= columns) {
-            throw std::out_of_range("");
-        }
-
-        cells[row][column] = status;
+        cells.at(row).at(column) = status;
     }
 };
 
