@@ -6,6 +6,7 @@ int main() {
     InitializeRaylib();
 
     Grid grid;
+    grid.SetStatus(0, 0, cell::Status::alive);
 
     while (!WindowShouldClose()) {
         // HANDLE EVENTS
