@@ -2,16 +2,15 @@
 #define GRID_H
 
 #include <array>
-#include <stdexcept>
 
-#include "window.hpp"
 #include "raylib.h"
+#include "window.hpp"
 
 namespace cell {
 constexpr int size = 25;
 static_assert(window::width % size == 0 && window::height % size == 0);
 
-enum Status : bool { // unscoped so cell statuses can be used directly in conditions
+enum Status : bool {  // unscoped so cell statuses can be used directly in conditions
     dead = false,
     alive = true
 };

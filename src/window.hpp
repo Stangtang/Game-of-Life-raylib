@@ -1,10 +1,10 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
+#include <cstdlib>
+
 #include "raylib.h"
 #include "resource_dir.h"
-
-#include <cstdlib>
 
 namespace window {
 constexpr int width = 750;
