@@ -1,13 +1,16 @@
 #include "raylib.h"
 #include "resource_dir.h"
-#include "constants.h"
+#include "window.hpp"
 
 int main () {
-	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
-	InitWindow(window::width, window::height, "Game of Life");
-	SearchAndSetResourceDir("resources");
+    InitializeRaylib();
 
 	while (!WindowShouldClose()) {
+        // HANDLE EVENTS
+
+        // UPDATE STATE
+
+        // DRAW
 
 		BeginDrawing();
 
