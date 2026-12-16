@@ -10,7 +10,7 @@ namespace cell {
 constexpr int size = 25;
 static_assert(window::width % size == 0 && window::height % size == 0);
 
-enum Status : bool {  // unscoped so cell statuses can be used directly in conditions
+enum Status : bool {  // unscoped to allow implicit conversion to bool
     dead = false,
     alive = true
 };
