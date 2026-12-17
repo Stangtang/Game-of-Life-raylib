@@ -11,12 +11,11 @@
 class Grid {
     std::array<std::array<cell::Status, grid::columns>, grid::rows> cells{};
 
-    struct Change {
+    struct CellUpdate {
         int row;
         int column;
         cell::Status status;
     };
-    std::vector<Change> changes;
 
    public:
     void Draw() const {
@@ -50,7 +49,8 @@ class Grid {
     }
 
     void Update() {
-        changes.clear();
+        static std::vector<CellUpdate> pendingUpdates;
+        pendingUpdates.clear();
 
         for (int row = 0; row < grid::rows; ++row) {
             for (int column = 0; column < grid::columns; ++column) {
@@ -60,13 +60,13 @@ class Grid {
                 const auto next = willLive ? cell::Status::alive : cell::Status::dead;
 
                 if (next != curr) {
-                    changes.push_back({row, column, next});
+                    pendingUpdates.push_back({row, column, next});
                 }
             }
         }
 
-        for (const auto& change : changes) {
-            cells[change.row][change.column] = change.status;
+        for (const auto& [row, column, nextStatus] : pendingUpdates) {
+            cells[row][column] = nextStatus;
         }
     }
 
