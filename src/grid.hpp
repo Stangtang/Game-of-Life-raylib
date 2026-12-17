@@ -35,6 +35,27 @@ class Grid {
         return cells[row][column];
     }
 
+    int CountLiveNeighbors(int row, int column) const {
+        constexpr static std::array<std::pair<int, int>, 8> neighborOffsets{
+            {{-1, -1},
+            {-1, 0},
+            {-1, 1},
+            {0, -1},
+            {0, 1},
+            {1, -1},
+            {1, 0},
+            {1, 1}}
+        };
+
+        int count = 0;
+        for (auto [rowOffset, columnOffset] : neighborOffsets) {
+            const int neighborRow = (row + rowOffset + grid::rows) % grid::rows;
+            const int neighborColumn = (column + columnOffset + grid::columns) % grid::columns;
+            count += GetStatus(neighborRow, neighborColumn);
+        }
+        return count;
+    }
+
     void FillRandom() {
         for (auto& row : cells) {
             for (cell::Status& status : row) {
