@@ -7,24 +7,24 @@
 #include "constants.hpp"
 
 class Grid {
-    void Draw() {
-        for (int row = 0; row < rows; ++row) {
-            for (int column = 0; column < columns; ++column) {
-                const Color color = cells[row][column] ? cell::aliveColor : cell::deadColor;
-                DrawRectangle(column * cell::size, row * cell::size, cell::size - 1, cell::size - 1, color);
-            }
-        }
-    }
-
-    void SetStatus(int row, int column, cell::Status status) {
-        cells.at(row).at(column) = status;
-    }
-
-   private:
     static constexpr int rows = window::cellsDown;
     static constexpr int columns = window::cellsAcross;
 
     std::array<std::array<cell::Status, columns>, rows> cells{};
+
+    public:
+        void Draw() {
+        for (int row = 0; row < rows; ++row) {
+            for (int column = 0; column < columns; ++column) {
+                const Color color = cells[row][column] ? cell::aliveColor : cell::deadColor;
+                DrawRectangle(column * cell::size, row * cell::size, cell::size - 1, cell::size - 1, color);
+                }
+            }
+        }
+
+        void SetStatus(int row, int column, cell::Status status) {
+            cells.at(row).at(column) = status;
+        }
 };
 
 #endif

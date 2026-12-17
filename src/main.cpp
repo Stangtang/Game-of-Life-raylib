@@ -1,11 +1,11 @@
-#include "grid.hpp"
 #include "raylib.h"
 #include "window.hpp"
+#include "simulation.hpp"
 
 int main() {
     InitializeRaylib();
 
-    Grid grid;
+    Simulation simulation;
 
     while (!WindowShouldClose()) {
         // HANDLE EVENTS
@@ -17,7 +17,7 @@ int main() {
         BeginDrawing();
 
         ClearBackground(window::backgroundColor);
-        grid.Draw();
+        simulation.Draw();
 
         EndDrawing();
     }
