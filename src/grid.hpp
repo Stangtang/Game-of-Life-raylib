@@ -11,7 +11,7 @@
 class Grid {
     std::array<std::array<cell::Status, grid::columns>, grid::rows> cells{};
 
-    struct CellUpdate {
+    const struct CellUpdate {
         int row;
         int column;
         cell::Status status;
@@ -27,7 +27,7 @@ class Grid {
         }
     }
 
-    int CountLiveNeighbors(int row, int column) const {
+    int CountLiveNeighbors(const int row, const int column) const {
         constexpr static std::array<std::pair<int, int>, 8> neighborOffsets{
             {{-1, -1},
             {-1, 0},
@@ -40,7 +40,7 @@ class Grid {
         };
 
         int count = 0;
-        for (auto [rowOffset, columnOffset] : neighborOffsets) {
+        for (const auto [rowOffset, columnOffset] : neighborOffsets) {
             const int neighborRow = (row + rowOffset + grid::rows) % grid::rows;
             const int neighborColumn = (column + columnOffset + grid::columns) % grid::columns;
             count += cells[neighborRow][neighborColumn];
