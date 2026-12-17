@@ -11,6 +11,7 @@ int main() {
         // HANDLE EVENTS
 
         // UPDATE STATE
+        simulation.Update();
 
         // DRAW
 

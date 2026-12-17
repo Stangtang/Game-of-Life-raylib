@@ -9,6 +9,7 @@
 
 class Simulation {
     Grid grid;
+    Grid tempGrid;
 
     constexpr static std::array<std::pair<int, int>, 8> neighborOffsets{
         {{-1, -1},
@@ -21,6 +22,10 @@ class Simulation {
          {1, 1}}};
 
    public:
+    Simulation() {
+        grid.FillRandom();
+    }
+
     void Draw() const {
         grid.Draw();
     }
@@ -37,6 +42,31 @@ class Simulation {
             liveNeighbors += grid.GetStatus(neighborRow, neighborColumn);
         }
         return liveNeighbors;
+    }
+
+    void Update() {
+        for (int row = 0; row < grid::rows; ++row) {
+            for (int column = 0; column < grid::columns; ++column) {
+                cell::Status cellStatus = grid.GetStatus(row, column);
+                int liveNeighbors = CountLiveNeighbors(row, column);
+
+                if (cellStatus == cell::Status::alive) {
+                    if (liveNeighbors > 3 || liveNeighbors < 2) {
+                        tempGrid.SetStatus(row, column, cell::Status::dead);
+                    } else {
+                        tempGrid.SetStatus(row, column, cell::Status::alive);
+                    }
+                } else {
+                    if (liveNeighbors == 3) {
+                        tempGrid.SetStatus(row, column, cell::Status::alive);
+                    } else {
+                        tempGrid.SetStatus(row, column, cell::Status::dead);
+                    }
+                }
+            }
+        }
+
+        grid = tempGrid;
     }
 };
 

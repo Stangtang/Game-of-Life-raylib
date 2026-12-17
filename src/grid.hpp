@@ -32,6 +32,19 @@ class Grid {
     cell::Status GetStatus(int row, int column) const {
         return InBounds(row, column) ? cells[row][column] : cell::Status::dead;
     }
+
+    void FillRandom() {
+        for (auto& row : cells) {
+            for (cell::Status& status : row) {
+                int randomValue = GetRandomValue(0, 4);
+                if (randomValue) {
+                    status = cell::Status::dead;
+                } else {
+                    status = cell::Status::alive;
+                }
+            }
+        }
+    }
 };
 
 #endif
