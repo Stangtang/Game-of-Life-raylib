@@ -24,6 +24,8 @@ namespace window {
 constexpr int width = grid::rows * cell::size;
 constexpr int height = grid::columns * cell::size;
 
+constexpr int targetFPS = 12;
+
 constexpr Color backgroundColor = DARKGRAY;
 }  // namespace window
 

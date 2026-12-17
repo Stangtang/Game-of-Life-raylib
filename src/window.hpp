@@ -10,6 +10,7 @@
 inline void InitializeRaylib() {
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
     InitWindow(window::width, window::height, "Game of Life");
+    SetTargetFPS(window::targetFPS);
     SearchAndSetResourceDir("resources");
     std::atexit(CloseWindow);
 }
