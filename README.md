@@ -1,5 +1,5 @@
 # Conway's Game of Life
-description
+description - has toroidal grid
 
 ## Supported Platforms
 * Windows
