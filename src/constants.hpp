@@ -4,7 +4,7 @@
 #include "raylib.h"
 
 namespace cell {
-constexpr int size = 25;
+constexpr int size = 15;
 
 enum Status : bool {  // unscoped to allow implicit conversion to bool
     dead = false,
@@ -16,13 +16,13 @@ constexpr Color deadColor = BLACK;
 }  // namespace cell
 
 namespace grid {
-constexpr int rows = 30;
-constexpr int columns = 30;
+constexpr int rows = 80;
+constexpr int columns = 120;
 }  // namespace grid
 
 namespace window {
-constexpr int width = grid::rows * cell::size;
-constexpr int height = grid::columns * cell::size;
+constexpr int width = grid::columns * cell::size;
+constexpr int height = grid::rows * cell::size;
 
 constexpr int targetFPS = 12;
 
