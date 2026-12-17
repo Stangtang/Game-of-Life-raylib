@@ -12,8 +12,12 @@ class Grid {
 
     std::array<std::array<cell::Status, columns>, rows> cells{};
 
+    bool InBounds(int row, int column) const {
+        return 0 <= row && row < rows && 0 <= column && column < columns;
+    }
+
     public:
-        void Draw() {
+        void Draw() const {
         for (int row = 0; row < rows; ++row) {
             for (int column = 0; column < columns; ++column) {
                 const Color color = cells[row][column] ? cell::aliveColor : cell::deadColor;
@@ -23,7 +27,13 @@ class Grid {
         }
 
         void SetStatus(int row, int column, cell::Status status) {
-            cells.at(row).at(column) = status;
+            if (InBounds(row, column)) {
+                cells[row][column] = status;
+            }
+        }
+
+        cell::Status GetStatus(int row, int column) const {
+            return InBounds(row, column) ? cells[row][column] : cell::Status::dead;
         }
 };
 
