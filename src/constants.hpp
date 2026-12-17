@@ -21,14 +21,18 @@ constexpr int columns = 120;
 }  // namespace grid
 
 namespace simulation {
+constexpr int initialFps = 12;
+constexpr int fpsStep = 2;
+constexpr int minimumFps = 2;
+
 constexpr int toggleKey = KEY_SPACE;
+constexpr int increaseFpsKey = KEY_F;
+constexpr int decreaseFpsKey = KEY_S;
 }
 
 namespace window {
 constexpr int width = grid::columns * cell::size;
 constexpr int height = grid::rows * cell::size;
-
-constexpr int targetFPS = 12;
 
 constexpr Color backgroundColor = DARKGRAY;
 }  // namespace window

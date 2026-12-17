@@ -6,10 +6,21 @@ int main() {
     InitializeRaylib();
 
     Simulation simulation;
+    int fps = simulation::initialFps;
 
     while (!WindowShouldClose()) {
         if (IsKeyPressed(simulation::toggleKey)) {
             simulation.ToggleRun();
+        }
+        if (IsKeyPressed(simulation::increaseFpsKey)) {
+            fps += simulation::fpsStep;
+            SetTargetFPS(fps);
+        }
+        if (IsKeyPressed(simulation::decreaseFpsKey)) {
+            if (fps > simulation::minimumFps) {
+                fps -= simulation::fpsStep;
+                SetTargetFPS(fps);
+            }
         }
 
         simulation.Update();
