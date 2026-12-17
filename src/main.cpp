@@ -8,12 +8,11 @@ int main() {
     Simulation simulation;
 
     while (!WindowShouldClose()) {
-        // HANDLE EVENTS
+        if (IsKeyPressed(simulation::toggleKey)) {
+            simulation.ToggleRun();
+        }
 
-        // UPDATE STATE
         simulation.Update();
-
-        // DRAW
 
         BeginDrawing();
 

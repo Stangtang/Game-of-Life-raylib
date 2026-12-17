@@ -20,6 +20,10 @@ constexpr int rows = 80;
 constexpr int columns = 120;
 }  // namespace grid
 
+namespace simulation {
+constexpr int toggleKey = KEY_SPACE;
+}
+
 namespace window {
 constexpr int width = grid::columns * cell::size;
 constexpr int height = grid::rows * cell::size;

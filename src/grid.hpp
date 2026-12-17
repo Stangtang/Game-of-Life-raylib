@@ -24,13 +24,15 @@ class Grid {
     }
 
     void SetStatus(int row, int column, cell::Status status) {
-        if (InBounds(row, column)) {
-            cells[row][column] = status;
-        }
+        // if (InBounds(row, column)) {
+        //     cells[row][column] = status;
+        // }
+        cells[row][column] = status;
     }
 
     cell::Status GetStatus(int row, int column) const {
-        return InBounds(row, column) ? cells[row][column] : cell::Status::dead;
+        // return InBounds(row, column) ? cells[row][column] : cell::Status::dead;
+        return cells[row][column];
     }
 
     void FillRandom() {

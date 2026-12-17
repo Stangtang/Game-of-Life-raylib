@@ -18,31 +18,24 @@ class Simulation {
     };
     std::vector<Change> changes;
 
-    constexpr static std::array<std::pair<int, int>, 8> neighborOffsets{
-        {{-1, -1},
-         {-1, 0},
-         {-1, 1},
-         {0, -1},
-         {0, 1},
-         {1, -1},
-         {1, 0},
-         {1, 1}}
-    };
-
-   public:
-    Simulation() {
-        grid.FillRandom();
-    }
-
-    void Draw() const {
-        grid.Draw();
-    }
+    bool run;
 
     void SetCellStatus(int row, int column, cell::Status status) {
         grid.SetStatus(row, column, status);
     }
 
     int CountLiveNeighbors(int row, int column) const {
+        constexpr static std::array<std::pair<int, int>, 8> neighborOffsets{
+            {{-1, -1},
+            {-1, 0},
+            {-1, 1},
+            {0, -1},
+            {0, 1},
+            {1, -1},
+            {1, 0},
+            {1, 1}}
+        };
+        
         int count = 0;
         for (auto [rowOffset, columnOffset] : neighborOffsets) {
             const int neighborRow = (row + rowOffset + grid::rows) % grid::rows;
@@ -52,7 +45,25 @@ class Simulation {
         return count;
     }
 
+   public:
+    Simulation() {
+        run = false;
+        grid.FillRandom();
+    }
+
+    void ToggleRun() {
+        run = !run;
+    }
+
+    void Draw() const {
+        grid.Draw();
+    }
+
     void Update() {
+        if (!run) {
+            return;
+        }
+
         changes.clear();
 
         for (int row = 0; row < grid::rows; ++row) {
