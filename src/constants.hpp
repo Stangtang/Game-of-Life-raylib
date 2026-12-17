@@ -18,7 +18,7 @@ constexpr Color deadColor = BLACK;
 namespace grid {
 constexpr int rows = 30;
 constexpr int columns = 30;
-}
+}  // namespace grid
 
 namespace window {
 constexpr int width = grid::rows * cell::size;

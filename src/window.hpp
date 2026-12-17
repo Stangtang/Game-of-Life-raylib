@@ -3,9 +3,9 @@
 
 #include <cstdlib>
 
+#include "constants.hpp"
 #include "raylib.h"
 #include "resource_dir.h"
-#include "constants.hpp"
 
 inline void InitializeRaylib() {
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
