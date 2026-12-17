@@ -5,13 +5,7 @@
 
 #include "raylib.h"
 #include "resource_dir.h"
-
-namespace window {
-constexpr int width = 750;
-constexpr int height = 750;
-
-constexpr Color backgroundColor = DARKGRAY;
-}  // namespace window
+#include "constants.hpp"
 
 inline void InitializeRaylib() {
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);

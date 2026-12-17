@@ -4,25 +4,12 @@
 #include <array>
 
 #include "raylib.h"
-#include "window.hpp"
-
-namespace cell {
-constexpr int size = 25;
-static_assert(window::width % size == 0 && window::height % size == 0);
-
-enum Status : bool {  // unscoped so cell statuses can be used directly in conditions
-    dead = false,
-    alive = true
-};
-
-constexpr Color aliveColor = WHITE;
-constexpr Color deadColor = BLACK;
-}  // namespace cell
+#include "constants.hpp"
 
 class Grid {
    private:
-    static constexpr int rows = window::height / cell::size;
-    static constexpr int columns = window::width / cell::size;
+    static constexpr int rows = window::cellsDown;
+    static constexpr int columns = window::cellsAcross;
 
     std::array<std::array<cell::Status, columns>, rows> cells{};
 
