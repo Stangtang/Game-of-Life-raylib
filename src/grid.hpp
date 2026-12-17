@@ -7,13 +7,6 @@
 #include "constants.hpp"
 
 class Grid {
-   private:
-    static constexpr int rows = window::cellsDown;
-    static constexpr int columns = window::cellsAcross;
-
-    std::array<std::array<cell::Status, columns>, rows> cells{};
-
-   public:
     void Draw() {
         for (int row = 0; row < rows; ++row) {
             for (int column = 0; column < columns; ++column) {
@@ -26,6 +19,12 @@ class Grid {
     void SetStatus(int row, int column, cell::Status status) {
         cells.at(row).at(column) = status;
     }
+
+   private:
+    static constexpr int rows = window::cellsDown;
+    static constexpr int columns = window::cellsAcross;
+
+    std::array<std::array<cell::Status, columns>, rows> cells{};
 };
 
 #endif
