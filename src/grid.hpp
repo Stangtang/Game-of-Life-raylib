@@ -2,6 +2,8 @@
 #define GRID_HPP
 
 #include <array>
+#include <utility>
+#include <vector>
 
 #include "constants.hpp"
 #include "raylib.h"
@@ -9,9 +11,12 @@
 class Grid {
     std::array<std::array<cell::Status, grid::columns>, grid::rows> cells{};
 
-    bool InBounds(int row, int column) const {
-        return 0 <= row && row < grid::rows && 0 <= column && column < grid::columns;
-    }
+    struct Change {
+        int row;
+        int column;
+        cell::Status status;
+    };
+    std::vector<Change> changes;
 
    public:
     void Draw() const {
@@ -21,18 +26,6 @@ class Grid {
                 DrawRectangle(column * cell::size, row * cell::size, cell::size - 1, cell::size - 1, color);
             }
         }
-    }
-
-    void SetStatus(int row, int column, cell::Status status) {
-        // if (InBounds(row, column)) {
-        //     cells[row][column] = status;
-        // }
-        cells[row][column] = status;
-    }
-
-    cell::Status GetStatus(int row, int column) const {
-        // return InBounds(row, column) ? cells[row][column] : cell::Status::dead;
-        return cells[row][column];
     }
 
     int CountLiveNeighbors(int row, int column) const {
@@ -51,9 +44,30 @@ class Grid {
         for (auto [rowOffset, columnOffset] : neighborOffsets) {
             const int neighborRow = (row + rowOffset + grid::rows) % grid::rows;
             const int neighborColumn = (column + columnOffset + grid::columns) % grid::columns;
-            count += GetStatus(neighborRow, neighborColumn);
+            count += cells[neighborRow][neighborColumn];
         }
         return count;
+    }
+
+    void Update() {
+        changes.clear();
+
+        for (int row = 0; row < grid::rows; ++row) {
+            for (int column = 0; column < grid::columns; ++column) {
+                const auto curr = cells[row][column];
+                const int neighbors = CountLiveNeighbors(row, column);
+                const bool willLive = neighbors == 3 || (neighbors == 2 && curr);
+                const auto next = willLive ? cell::Status::alive : cell::Status::dead;
+
+                if (next != curr) {
+                    changes.push_back({row, column, next});
+                }
+            }
+        }
+
+        for (const auto& change : changes) {
+            cells[change.row][change.column] = change.status;
+        }
     }
 
     void FillRandom() {
