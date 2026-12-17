@@ -36,12 +36,7 @@ class Grid {
     void FillRandom() {
         for (auto& row : cells) {
             for (cell::Status& status : row) {
-                int randomValue = GetRandomValue(0, 4);
-                if (randomValue) {
-                    status = cell::Status::dead;
-                } else {
-                    status = cell::Status::alive;
-                }
+                status = GetRandomValue(0, 4) == 0 ? cell::alive : cell::dead;
             }
         }
     }
