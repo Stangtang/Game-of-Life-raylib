@@ -33,8 +33,8 @@ class Simulation {
         int CountLiveNeighbors(int row, int column) const {
             int liveNeighbors = 0;
             for (auto [rowOffset, columnOffset] : neighborOffsets) {
-                int neighborRow = row + rowOffset;
-                int neighborColumn = column + columnOffset;
+                int neighborRow = (row + rowOffset + grid::rows) % grid::rows;
+                int neighborColumn = (column + columnOffset + grid::columns) % grid::columns;
                 liveNeighbors += grid.GetStatus(neighborRow, neighborColumn);
             }
             return liveNeighbors;
