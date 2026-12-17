@@ -28,6 +28,7 @@ constexpr int minimumFps = 2;
 constexpr int toggleKey = KEY_SPACE;
 constexpr int increaseFpsKey = KEY_F;
 constexpr int decreaseFpsKey = KEY_S;
+constexpr int clearGridKey = KEY_C;
 }
 
 namespace window {

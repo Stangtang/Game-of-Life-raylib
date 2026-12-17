@@ -9,11 +9,6 @@ class Simulation {
     bool run;
 
    public:
-    Simulation() {
-        run = false;
-        grid.FillRandom();
-    }
-
     void ToggleRun() {
         run = !run;
     }
@@ -23,11 +18,15 @@ class Simulation {
     }
 
     void Update() {
-        if (!run) {
-            return;
+        if (run) {
+            grid.Update();
         }
+    }
 
-        grid.Update();
+    void ClearGrid() {
+        if (!run) {
+            grid.Clear();
+        }
     }
 };
 

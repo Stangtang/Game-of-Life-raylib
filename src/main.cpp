@@ -12,6 +12,7 @@ int main() {
         if (IsKeyPressed(simulation::toggleKey)) {
             simulation.ToggleRun();
         }
+
         if (IsKeyPressed(simulation::increaseFpsKey) || IsKeyPressedRepeat(simulation::increaseFpsKey)) {
             fps += simulation::fpsStep;
             SetTargetFPS(fps);
@@ -22,6 +23,10 @@ int main() {
                 fps -= simulation::fpsStep;
                 SetTargetFPS(fps);
             }
+        }
+
+        if (IsKeyPressed(simulation::clearGridKey)) {
+            simulation.ClearGrid();
         }
 
         simulation.Update();

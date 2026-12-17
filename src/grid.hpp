@@ -70,6 +70,10 @@ class Grid {
         }
     }
 
+    void Clear() {
+        cells = {};
+    }
+
     void FillRandom() {
         for (auto& row : cells) {
             for (cell::Status& status : row) {
