@@ -6,7 +6,7 @@
 
 class Simulation {
     Grid grid;
-    bool run;
+    bool run = false;
 
    public:
     void ToggleRun() {
@@ -26,6 +26,12 @@ class Simulation {
     void ClearGrid() {
         if (!run) {
             grid.Clear();
+        }
+    }
+
+    void RandomizeGrid() {
+        if (!run) {
+            grid.FillRandom();
         }
     }
 };

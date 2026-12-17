@@ -29,6 +29,10 @@ int main() {
             simulation.ClearGrid();
         }
 
+        if (IsKeyPressed(simulation::randomizeGridKey)) {
+            simulation.RandomizeGrid();
+        }
+
         simulation.Update();
 
         BeginDrawing();

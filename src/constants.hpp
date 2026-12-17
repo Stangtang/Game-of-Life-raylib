@@ -29,6 +29,7 @@ constexpr int toggleKey = KEY_SPACE;
 constexpr int increaseFpsKey = KEY_F;
 constexpr int decreaseFpsKey = KEY_S;
 constexpr int clearGridKey = KEY_C;
+constexpr int randomizeGridKey = KEY_R;
 }
 
 namespace window {
