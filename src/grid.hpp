@@ -7,19 +7,16 @@
 #include "constants.hpp"
 
 class Grid {
-    static constexpr int rows = window::cellsDown;
-    static constexpr int columns = window::cellsAcross;
-
-    std::array<std::array<cell::Status, columns>, rows> cells{};
+    std::array<std::array<cell::Status, grid::columns>, grid::rows> cells{};
 
     bool InBounds(int row, int column) const {
-        return 0 <= row && row < rows && 0 <= column && column < columns;
+        return 0 <= row && row < grid::rows && 0 <= column && column < grid::columns;
     }
 
     public:
         void Draw() const {
-            for (int row = 0; row < rows; ++row) {
-                for (int column = 0; column < columns; ++column) {
+            for (int row = 0; row < grid::rows; ++row) {
+                for (int column = 0; column < grid::columns; ++column) {
                     const Color color = cells[row][column] ? cell::aliveColor : cell::deadColor;
                     DrawRectangle(column * cell::size, row * cell::size, cell::size - 1, cell::size - 1, color);
                 }

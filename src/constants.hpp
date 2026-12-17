@@ -1,6 +1,8 @@
 #ifndef CONSTANTS_HPP
 #define CONSTANTS_HPP
 
+#include "raylib.h"
+
 namespace cell {
 constexpr int size = 25;
 
@@ -13,11 +15,14 @@ constexpr Color aliveColor = RAYWHITE;
 constexpr Color deadColor = BLACK;
 }  // namespace cell
 
+namespace grid {
+constexpr int rows = 30;
+constexpr int columns = 30;
+}
+
 namespace window {
-constexpr int cellsAcross = 30;
-constexpr int cellsDown = 30;
-constexpr int width = cellsAcross * cell::size;
-constexpr int height = cellsDown * cell::size;
+constexpr int width = grid::rows * cell::size;
+constexpr int height = grid::columns * cell::size;
 
 constexpr Color backgroundColor = DARKGRAY;
 }  // namespace window
