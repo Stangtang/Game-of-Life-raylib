@@ -9,7 +9,7 @@ enum Status : bool {  // unscoped to allow implicit conversion to bool
     alive = true
 };
 
-constexpr Color aliveColor = WHITE;
+constexpr Color aliveColor = RAYWHITE;
 constexpr Color deadColor = BLACK;
 }  // namespace cell
 
