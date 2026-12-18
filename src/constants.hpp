@@ -5,8 +5,8 @@
 
 namespace config {
 // Grid
-inline constexpr int gridRows = 80;
-inline constexpr int gridColumns = 120;
+inline constexpr int gridRows = 60;
+inline constexpr int gridColumns = 90;
 inline constexpr int cellSize = 15;  // includes the gap
 inline constexpr int cellGap = 1;
 
