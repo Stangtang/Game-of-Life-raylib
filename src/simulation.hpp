@@ -8,6 +8,10 @@ class Simulation {
     bool running = false;
 
 public:
+    bool Running() {
+        return running;
+    }
+
     void ToggleRun() {
         running = !running;
     }
@@ -17,27 +21,19 @@ public:
     }
 
     void Update() {
-        if (running) {
-            grid.Update();
-        }
+        grid.Update();
     }
 
     void ClearGrid() {
-        if (!running) {
-            grid.Clear();
-        }
+        grid.Clear();
     }
 
     void RandomizeGrid() {
-        if (!running) {
-            grid.FillRandom();
-        }
+        grid.FillRandom();
     }
 
     void ToggleCell(int row, int column) {
-        if (!running) {
-            grid.ToggleCell(row, column);
-        }
+        grid.ToggleCell(row, column);
     }
 };
 

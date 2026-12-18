@@ -12,6 +12,11 @@ bool IsPressedOrRepeating(KeyboardKey key) {
 void HandleInput(Simulation& simulation, int& fps) {
     if (IsKeyPressed(config::toggleRunKey)) {
         simulation.ToggleRun();
+        if (simulation.Running()) {
+            SetWindowTitle(TextFormat("%s - Running", config::windowTitle));
+        } else {
+            SetWindowTitle(TextFormat("%s - Stopped", config::windowTitle));
+        }
     }
 
     if (IsPressedOrRepeating(config::increaseFpsKey)) {
@@ -22,6 +27,10 @@ void HandleInput(Simulation& simulation, int& fps) {
     if (IsPressedOrRepeating(config::decreaseFpsKey) && fps > config::minimumFps) {
         fps = std::max(config::minimumFps, fps - config::fpsStep);
         SetTargetFPS(fps);
+    }
+
+    if (simulation.Running()) {
+        return;
     }
 
     if (IsKeyPressed(config::clearGridKey)) {
@@ -50,7 +59,9 @@ int main() {
     Simulation simulation;
     while (!WindowShouldClose()) {
         HandleInput(simulation, fps);
-        simulation.Update();
+        if (simulation.Running()) {
+            simulation.Update();
+        }
 
         BeginDrawing();
         ClearBackground(config::backgroundColor);
