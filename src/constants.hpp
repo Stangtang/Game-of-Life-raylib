@@ -7,8 +7,8 @@ namespace config {
 // Grid
 inline constexpr int gridRows = 80;
 inline constexpr int gridColumns = 120;
-inline constexpr int cellSize = 15;  // Pixels per side, including the gap.
-inline constexpr int cellGap = 1;    // Pixels between adjacent cells.
+inline constexpr int cellSize = 15;  // includes the gap
+inline constexpr int cellGap = 1;
 
 // Derived dimensions in pixels
 inline constexpr int cellFillSize = cellSize - cellGap;
@@ -19,13 +19,13 @@ inline constexpr int windowHeight = gridRows * cellSize;
 inline constexpr char windowTitle[] = "Game of Life";
 inline constexpr Color aliveColor = RAYWHITE;
 inline constexpr Color deadColor = BLACK;
-inline constexpr Color backgroundColor = DARKGRAY;  // Visible between cells.
+inline constexpr Color backgroundColor = DARKGRAY;  // cell gap color
 
 // Simulation
 inline constexpr int initialFps = 12;
 inline constexpr int minimumFps = 2;
 inline constexpr int fpsStep = 2;
-inline constexpr int randomFillDenominator = 5;  // Each cell has a 1-in-N chance of being alive.
+inline constexpr int randomFillDenominator = 5;  // 1-in-N chance of being alive for each cell
 
 // Controls
 inline constexpr KeyboardKey toggleRunKey = KEY_SPACE;

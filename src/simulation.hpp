@@ -7,7 +7,7 @@ class Simulation {
     Grid grid;
     bool running = false;
 
-public:
+   public:
     bool Running() {
         return running;
     }

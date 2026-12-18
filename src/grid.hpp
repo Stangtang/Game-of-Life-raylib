@@ -14,7 +14,7 @@ class Grid {
     Cells buffers[2]{};
     int current = 0;
 
-public:
+   public:
     void Draw() const {
         for (int row = 0; row < config::gridRows; ++row) {
             for (int column = 0; column < config::gridColumns; ++column) {
