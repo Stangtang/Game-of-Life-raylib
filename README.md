@@ -1,7 +1,12 @@
 # Conway's Game of Life
-Simple simulation of Conway's Game of Life. The grid wraps around the edges. To customize the simulation, edit [constants.cpp](src/constants.hpp).
+
+A simple simulation of Conway's Game of Life with a grid that wraps
+around at the edges.
+
+To customize the simulation, edit [constants.hpp](src/constants.hpp).
 
 ## Controls
+
 | Input | Action | Available |
 | --- | --- | --- |
 | **Space** | Start or pause the simulation | Anytime |
@@ -12,11 +17,13 @@ Simple simulation of Conway's Game of Life. The grid wraps around the edges. To 
 | **C** | Clear the grid | While stopped |
 
 ## Supported Platforms
+
 - Windows
 - Linux
 - macOS
 
 ## Building
+
 1. Navigate to the `build` directory.
 2. Run the appropriate command for your platform.
    | Platform | Command |
@@ -28,4 +35,5 @@ Simple simulation of Conway's Game of Life. The grid wraps around the edges. To 
 4. Run `make`.
 
 ### Build Output
+
 Build artifacts are located in the `bin/` directory.
