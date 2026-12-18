@@ -9,8 +9,14 @@
 
 inline void InitializeRaylib() {
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
-    InitWindow(config::windowWidth, config::windowHeight, config::windowTitle);
+    InitWindow(config::windowWidth, config::windowHeight, TextFormat("%s - Stopped", config::windowTitle));
+
     SearchAndSetResourceDir("resources");
+    Image icon = LoadImage("glider.png");
+    ImageFormat(&icon, PIXELFORMAT_UNCOMPRESSED_R8G8B8A8);
+    SetWindowIcon(icon);
+    UnloadImage(icon);
+
     std::atexit(CloseWindow);
 }
 
