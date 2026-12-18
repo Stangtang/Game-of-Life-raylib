@@ -24,6 +24,8 @@ To customize the simulation, edit [constants.hpp](src/constants.hpp).
 
 ## Building
 
+Building requires GNU Make and a compiler toolchain that supports C++23.
+
 1. Navigate to the `build` directory.
 2. Run the appropriate command for your platform.
    | Platform | Command |
