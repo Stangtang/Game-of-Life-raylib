@@ -1,16 +1,15 @@
 #ifndef SIMULATION_HPP
 #define SIMULATION_HPP
 
-#include "constants.hpp"
 #include "grid.hpp"
 
 class Simulation {
     Grid grid;
-    bool run = false;
+    bool running = false;
 
-   public:
+public:
     void ToggleRun() {
-        run = !run;
+        running = !running;
     }
 
     void Draw() const {
@@ -18,25 +17,25 @@ class Simulation {
     }
 
     void Update() {
-        if (run) {
+        if (running) {
             grid.Update();
         }
     }
 
     void ClearGrid() {
-        if (!run) {
+        if (!running) {
             grid.Clear();
         }
     }
 
     void RandomizeGrid() {
-        if (!run) {
+        if (!running) {
             grid.FillRandom();
         }
     }
 
-    void ToggleCell(const int row, const int column) {
-        if (!run) {
+    void ToggleCell(int row, int column) {
+        if (!running) {
             grid.ToggleCell(row, column);
         }
     }

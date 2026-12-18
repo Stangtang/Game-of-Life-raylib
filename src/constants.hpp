@@ -3,44 +3,42 @@
 
 #include "raylib.h"
 
-namespace cell {
-constexpr int size = 15;
+namespace config {
+// Grid
+inline constexpr int gridRows = 80;
+inline constexpr int gridColumns = 120;
+inline constexpr int cellSize = 15;  // Pixels per side, including the gap.
+inline constexpr int cellGap = 1;    // Pixels between adjacent cells.
 
-enum Status : bool {  // unscoped to allow implicit conversion to bool
-    dead = false,
-    alive = true
-};
+// Derived dimensions in pixels
+inline constexpr int cellFillSize = cellSize - cellGap;
+inline constexpr int windowWidth = gridColumns * cellSize;
+inline constexpr int windowHeight = gridRows * cellSize;
 
-constexpr Status operator!(Status status) noexcept {
-    return status == alive ? dead : alive;
-}
+// Appearance
+inline constexpr char windowTitle[] = "Game of Life";
+inline constexpr Color aliveColor = RAYWHITE;
+inline constexpr Color deadColor = BLACK;
+inline constexpr Color backgroundColor = DARKGRAY;  // Visible between cells.
 
-constexpr Color aliveColor = RAYWHITE;
-constexpr Color deadColor = BLACK;
-}  // namespace cell
+// Simulation
+inline constexpr int initialFps = 12;
+inline constexpr int minimumFps = 2;
+inline constexpr int fpsStep = 2;
+inline constexpr int randomFillDenominator = 5;  // Each cell has a 1-in-N chance of being alive.
 
-namespace grid {
-constexpr int rows = 80;
-constexpr int columns = 120;
-}  // namespace grid
+// Controls
+inline constexpr KeyboardKey toggleRunKey = KEY_SPACE;
+inline constexpr KeyboardKey increaseFpsKey = KEY_F;
+inline constexpr KeyboardKey decreaseFpsKey = KEY_S;
+inline constexpr KeyboardKey clearGridKey = KEY_C;
+inline constexpr KeyboardKey randomizeGridKey = KEY_R;
+inline constexpr MouseButton toggleCellButton = MOUSE_BUTTON_LEFT;
 
-namespace simulation {
-constexpr int initialFps = 12;
-constexpr int fpsStep = 2;
-constexpr int minimumFps = 2;
-
-constexpr int toggleKey = KEY_SPACE;
-constexpr int increaseFpsKey = KEY_F;
-constexpr int decreaseFpsKey = KEY_S;
-constexpr int clearGridKey = KEY_C;
-constexpr int randomizeGridKey = KEY_R;
-}
-
-namespace window {
-constexpr int width = grid::columns * cell::size;
-constexpr int height = grid::rows * cell::size;
-
-constexpr Color backgroundColor = DARKGRAY;
-}  // namespace window
+static_assert(gridRows > 0 && gridColumns > 0);
+static_assert(cellGap >= 0 && cellFillSize > 0);
+static_assert(minimumFps > 0 && initialFps >= minimumFps && fpsStep > 0);
+static_assert(randomFillDenominator > 0);
+}  // namespace config
 
 #endif
