@@ -11,6 +11,10 @@ enum Status : bool {  // unscoped to allow implicit conversion to bool
     alive = true
 };
 
+constexpr Status operator!(Status status) noexcept {
+    return status == alive ? dead : alive;
+}
+
 constexpr Color aliveColor = RAYWHITE;
 constexpr Color deadColor = BLACK;
 }  // namespace cell

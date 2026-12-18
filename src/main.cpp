@@ -33,6 +33,13 @@ int main() {
             simulation.RandomizeGrid();
         }
 
+        if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
+            const Vector2 position = GetMousePosition();
+            const int row = position.y / cell::size;
+            const int column = position.x / cell::size;
+            simulation.ToggleCell(row, column);
+        }
+
         simulation.Update();
 
         BeginDrawing();

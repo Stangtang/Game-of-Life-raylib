@@ -34,6 +34,12 @@ class Simulation {
             grid.FillRandom();
         }
     }
+
+    void ToggleCell(const int row, const int column) {
+        if (!run) {
+            grid.ToggleCell(row, column);
+        }
+    }
 };
 
 #endif

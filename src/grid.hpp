@@ -11,10 +11,10 @@
 class Grid {
     std::array<std::array<cell::Status, grid::columns>, grid::rows> cells{};
 
-    const struct CellUpdate {
-        int row;
-        int column;
-        cell::Status status;
+    struct CellUpdate {
+        const int row;
+        const int column;
+        const cell::Status status;
     };
 
    public:
@@ -80,6 +80,10 @@ class Grid {
                 status = GetRandomValue(0, 4) == 0 ? cell::alive : cell::dead;
             }
         }
+    }
+
+    void ToggleCell(const int row, const int column) {
+        cells[row][column] = !cells[row][column];
     }
 };
 
